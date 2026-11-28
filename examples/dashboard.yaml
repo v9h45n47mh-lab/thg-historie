@@ -1,0 +1,3 @@
+type: custom:thg-report-card
+entity: sensor.thg_aenderungsbericht
+date_entity: input_datetime.thg_bericht_tag

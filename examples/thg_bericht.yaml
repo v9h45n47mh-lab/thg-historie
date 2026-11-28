@@ -1,0 +1,113 @@
+# Als /config/packages/thg_bericht.yaml speichern bzw. die bisherige Berichtsdatei ersetzen.
+# In der bestehenden Abrufdatei einmalig den payload-Block gemäß Anleitung ersetzen.
+# Der vorhandene Authorization-Wert bleibt unverändert.
+input_datetime:
+  thg_bericht_tag:
+    name: "THG Berichtstag"
+    has_date: true
+    has_time: false
+
+script:
+  thg_bericht_laden:
+    alias: "THG – Bericht laden"
+    description: "Liest nur das gespeicherte Änderungsjournal für den ausgewählten Tag."
+    mode: restart
+    sequence:
+      - action: rest_command.thg_schulabruf
+        continue_on_error: true
+        data:
+          report_only: true
+        response_variable: thg_report_response
+      - variables:
+          status: "{{ (thg_report_response | default({})).get('status', 0) | int }}"
+          body: "{{ (thg_report_response | default({})).get('content', {}) }}"
+      - if:
+          - condition: template
+            value_template: "{{ status | int == 200 and body.get('report', {}).get('markdown', '') != '' }}"
+        then:
+          - event: thg_aenderungsbericht_aktualisiert
+            event_data:
+              report: "{{ body.report }}"
+          - action: persistent_notification.dismiss
+            data:
+              notification_id: thg_bericht_fehler
+        else:
+          - action: persistent_notification.create
+            data:
+              notification_id: thg_bericht_fehler
+              title: "THG-Bericht nicht geladen"
+              message: "Der Bericht konnte nicht geladen werden (HTTP {{ status }}; 0 bedeutet nicht erreichbar). Prüfe die Ausführungsspur von THG – Bericht laden."
+  thg_bericht_heute:
+    alias: "THG – Bericht für heute"
+    mode: restart
+    sequence:
+      - if:
+          - condition: template
+            value_template: "{{ states('input_datetime.thg_bericht_tag') != now().strftime('%Y-%m-%d') }}"
+        then:
+          - action: input_datetime.set_datetime
+            target:
+              entity_id: input_datetime.thg_bericht_tag
+            data:
+              date: "{{ now().strftime('%Y-%m-%d') }}"
+        else:
+          - action: script.thg_bericht_laden
+
+template:
+  - triggers:
+      - trigger: event
+        event_type: thg_aenderungsbericht_aktualisiert
+    conditions:
+      - condition: template
+        value_template: >-
+          {%- set requested = states('input_datetime.thg_bericht_tag') -%}
+          {%- set selected = requested if requested | regex_match('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') and requested != '1970-01-01' else now().strftime('%Y-%m-%d') -%}
+          {{ trigger.event.data.get('report', {}).get('markdown', '') != '' and
+             trigger.event.data.get('report', {}).get('date') == selected }}
+    sensor:
+      - name: "THG Änderungsbericht"
+        default_entity_id: sensor.thg_aenderungsbericht
+        unique_id: thg_aenderungsbericht
+        icon: mdi:file-document-outline
+        state: "{{ trigger.event.data.report.date }}"
+        attributes:
+          bericht: "{{ trigger.event.data.report.get('summary_markdown', trigger.event.data.report.markdown) }}"
+          tabs: "{{ trigger.event.data.report.get('tabs', {}) }}"
+          hinweise: "{{ trigger.event.data.report.get('notes', []) }}"
+          ohne_zuordnung: "{{ trigger.event.data.report.get('unassigned', 0) }}"
+          aktualisiert: "{{ trigger.event.data.report.generated_at }}"
+          anzahl: "{{ trigger.event.data.report.total }}"
+
+automation:
+  - id: thg_bericht_tagesauswahl
+    alias: "THG – Berichtstag auswählen"
+    triggers:
+      - trigger: state
+        entity_id: input_datetime.thg_bericht_tag
+        to: null
+    conditions:
+      - condition: template
+        value_template: "{{ states('input_datetime.thg_bericht_tag') not in ['unknown', 'unavailable', '', '1970-01-01'] }}"
+    actions:
+      - action: script.thg_bericht_laden
+    mode: restart
+  - id: thg_bericht_start_und_tageswechsel
+    alias: "THG – Bericht initialisieren und Tageswechsel"
+    triggers:
+      - trigger: homeassistant
+        event: start
+        id: start
+      - trigger: time
+        at: "00:00:00"
+        id: midnight
+    actions:
+      - if:
+          - condition: template
+            value_template: >-
+              {{ states('input_datetime.thg_bericht_tag') in ['unknown', 'unavailable', '', '1970-01-01'] or
+                 (trigger.id == 'midnight' and states('input_datetime.thg_bericht_tag') == (now() - timedelta(days=1)).strftime('%Y-%m-%d')) }}
+        then:
+          - action: script.thg_bericht_heute
+        else:
+          - action: script.thg_bericht_laden
+    mode: restart
