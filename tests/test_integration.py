@@ -58,7 +58,7 @@ class IntegrationTests(unittest.IsolatedAsyncioTestCase):
         card = Path(paths[0].path) / "thg-report-card.js"
         self.assertTrue(card.is_file())
         self.assertEqual(card.read_bytes(), (ROOT / "thg-report-card.js").read_bytes())
-        self.add_url.assert_called_once_with(self.hass, "/thg_historie/thg-report-card.js?v=1.2.0")
+        self.add_url.assert_called_once_with(self.hass, "/thg_historie/thg-report-card.js?v=1.3.0")
 
     async def test_yaml_and_entry_do_not_register_twice(self):
         await asyncio.gather(

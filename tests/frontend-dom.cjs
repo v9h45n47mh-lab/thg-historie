@@ -10,6 +10,8 @@ const root=card.shadowRoot,tick=()=>new Promise(resolve=>setImmediate(resolve));
 (async()=>{
   root.querySelector('[data-action="previous-day"]').click();await tick();assert.equal(root.querySelector('input').value,'2026-11-27');
   root.querySelector('[data-action="next-day"]').click();await tick();assert.equal(root.querySelector('input').value,'2026-11-28');assert.equal(calls.length,2);
+  assert.equal(root.querySelector('label span').className,'visually-hidden');
+  assert.equal(root.querySelector('.fui-date-navigation').querySelectorAll('button').length,2);
   const headers=[...root.querySelectorAll('thead th')].map(el=>el.textContent);assert.deepEqual(headers,['Angabe','Alt','Neu']);
   assert.equal(root.querySelectorAll('[data-entry="changed"] td strong').length,2);
   assert.ok(root.querySelector('table').innerHTML.includes('<br>'));

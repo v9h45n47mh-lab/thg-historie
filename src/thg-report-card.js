@@ -1,4 +1,4 @@
-/* THG report card 1.2.0 · locally bundled HA UI Kit. */
+/* THG report card 1.3.0 · locally bundled HA UI Kit. */
 const thgEscape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const thgFieldOrder=['Datum','Klasse','Stunde','Uhrzeit','Eintrag','Fach','Aufgabe','Fälligkeit','Lehrer','Raum','Info','Beschreibung','Quelle'];
 function thgRows(value) {
@@ -45,10 +45,9 @@ function thgComparison(before, after) {
   const newValues = new Map(newRows.map(item => [item.label,item.value]));
   const labels = [...new Set([...oldRows,...newRows].map(item => item.label))]
     .sort((a,b) => thgFieldOrder.indexOf(a)-thgFieldOrder.indexOf(b));
-  return statisticsTable({label:'Änderungen im Vergleich: Alt und Neu',
-    columns:[{label:'Angabe'},{label:'Alt'},{label:'Neu'}],
-    rows:labels.map(label => [label,oldValues.get(label)??'–',newValues.get(label)??'–'])
-  }).replace(/\n/g, '<br>');
+  return comparisonTable({label:'Änderungen im Vergleich: Alt und Neu',
+    rows:labels.map(label => ({label,before:oldValues.get(label),after:newValues.get(label)}))
+  });
 }
 
 function thgEntryValues(entry) {
@@ -189,26 +188,12 @@ class ThgReportCard extends HTMLElement {
       + `<p class="hint">Die Zeiten zeigen, wann Änderungen erkannt bzw. für Home Assistant protokolliert wurden. Betreuungskalender sind nicht Teil dieses Vergleichs.</p>`;
     this.shadowRoot.innerHTML = `<style>${UI_CSS}</style><ha-card>
       ${navigation({label:'THG Änderungsbericht',items:labels.map(([id,label])=>({id,label})),active:this._tab,help:false,settings:false})}
-      <main><h3>THG · Änderungsbericht</h3>
-        <div class="week" role="group" aria-label="Berichtstag wechseln">
-          ${iconButton({icon:'left',label:'Vorheriger Tag',action:'previous-day',disabled:this._saving})}
-          ${field({id:'thg-report-date',label:'Berichtstag',type:'date',value:selected,disabled:this._saving})}
-          ${iconButton({icon:'right',label:'Nächster Tag',action:'next-day',disabled:this._saving})}
-        </div>
+      <main><h3>${icon('schedule')} THG · Änderungsbericht</h3>
+        ${datePickerNavigation({id:'thg-report-date',label:'Berichtstag',value:selected,disabled:this._saving})}
         ${this._error ? notice(this._error,{error:true}) : ''}
         <section aria-label="${thgEscape(title)}" aria-busy="${!ready}">${content}</section>
-        ${versionInfo({frontend:'1.2.0',ui:UI_VERSION,label:'THG Bericht'})}
+        ${versionInfo({frontend:'1.3.0',ui:UI_VERSION,label:'THG Bericht'})}
       </main></ha-card>`;
-    // Keep changed values identifiable within the shared comparison table.
-    this.shadowRoot.querySelectorAll('[data-entry="changed"] table tbody tr').forEach(tr=>{
-      const cells = tr.querySelectorAll('td');
-      if (cells.length === 3 && cells[1].textContent !== cells[2].textContent) {
-        const strong = document.createElement('strong');
-        strong.append(...cells[2].childNodes);
-        cells[2].append(strong);
-        cells[2].setAttribute('aria-label',`Geändert: ${cells[2].textContent}`);
-      }
-    });
     if (focusKey) {
       const control = [...this.shadowRoot.querySelectorAll('button,input')].find(element=>focusKey[0] === 'id'
         ? element.id === focusKey[1] : element.dataset.action === focusKey[1] && element.dataset.page === focusKey[2]);

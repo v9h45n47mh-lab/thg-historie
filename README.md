@@ -1,8 +1,10 @@
 # THG Historie
 
+![THG Historie](custom_components/thg_historie/brand/icon.png)
+
 Home-Assistant-Integration mit mitgelieferter und automatisch eingebundener Dashboard-Karte für den THG-Änderungsbericht.
 
-**Version 1.2.0 · HA UI Kit 1.16.1**
+**Version 1.3.0 · HA UI Kit 1.17.0**
 
 ## Installation über HACS / Community Store
 
@@ -25,10 +27,10 @@ Das Repository wird als benutzerdefinierte HACS-Integration installiert. Es wird
 ## Umstieg von der bisherigen manuellen Karte
 
 1. Die bisherige JS-Datei und deine THG-YAML-Dateien auf dem PC sichern.
-2. Unter **Einstellungen → Dashboards → Ressourcen** alle manuell angelegten Einträge für `/local/thg-report-card.js` entfernen, einschließlich Varianten mit `?v=...`. Auch einen separat angelegten Ressourcen-Eintrag für `thg-ui-kit-1.16.1.js` entfernen, falls vorhanden. Die alten Einträge vor dem ersten Neustart mit der neuen Integration entfernen, damit nicht zuerst eine alte Kartenversion geladen wird.
+2. Unter **Einstellungen → Dashboards → Ressourcen** alle manuell angelegten Einträge für `/local/thg-report-card.js` entfernen, einschließlich Varianten mit `?v=...`. Auch einen separat angelegten Ressourcen-Eintrag für `thg-ui-kit-1.17.0.js` entfernen, falls vorhanden. Die alten Einträge vor dem ersten Neustart mit der neuen Integration entfernen, damit nicht zuerst eine alte Kartenversion geladen wird.
 3. THG Historie wie oben über HACS installieren, HA neu starten und die Integration hinzufügen.
 4. Dashboard mit Strg+F5 bzw. vollständig geleertem Frontend-Cache neu laden. Die bestehende Kartenkonfiguration kann bleiben.
-5. Nach erfolgreichem Test die alten Dateien `/config/www/thg-report-card.js` und gegebenenfalls `/config/www/thg-ui-kit-1.16.1.js` löschen. Andere UI-Kit-Dateien anderer Anwendungen behalten. Je nach Dateieditor wird `/config` als `/homeassistant` angezeigt.
+5. Nach erfolgreichem Test die alten Dateien `/config/www/thg-report-card.js` und gegebenenfalls `/config/www/thg-ui-kit-1.17.0.js` löschen. Andere UI-Kit-Dateien anderer Anwendungen behalten. Je nach Dateieditor wird `/config` als `/homeassistant` angezeigt.
 
 **Weiterhin benötigt und zu behalten:**
 
@@ -55,7 +57,9 @@ Eine der beiden Aktivierungsarten genügt. Auch bei versehentlicher gleichzeitig
 
 ## Funktionen
 
-- Tagespfeile links/rechts und direkte Datumsauswahl.
+- Tagespfeile und Datum auf einer Höhe, ohne sichtbare Beschriftung über dem Datum.
+- Lesbarer Alt-/Neu-Vergleich: breite Karten mit drei Spalten, schmale Karten mit Feldnamen über zwei gleich breiten Werten.
+- Mitgeliefertes Icon für THG Historie.
 - Separate Reiter für **8b**, **10a** und **Schulfrei**.
 - Zähler für neue, geänderte und entfernte Einträge.
 - Einklappbare Kalenderarten; Faltzustände bleiben bei Datenaktualisierungen erhalten.
@@ -86,10 +90,10 @@ python -m unittest discover -s tests -p 'test_*.py'
 
 `src/thg-report-card.js` enthält die lesbare Kartenlogik. Das Build-Skript prüft UI-Kit-Prüfsummen und Versionsgleichheit und erzeugt sowohl das installierbare Integrationsfrontend als auch die weiterhin verfügbare eigenständige JS-Datei im Hauptverzeichnis. Die Hauptverzeichnis-Datei dient nur der bisherigen manuellen Installationsvariante.
 
-UI-Kit-Quelle: [`v9h45n47mh-lab/ha-ui-kit`](https://github.com/v9h45n47mh-lab/ha-ui-kit), Version 1.16.1, Commit `df950aa1b337b44887f48dbf6e20db65fa0ac4c7`.
+UI-Kit-Quelle: [`v9h45n47mh-lab/ha-ui-kit`](https://github.com/v9h45n47mh-lab/ha-ui-kit), Version 1.17.0, Commit `3808a9e809c21a8d769c2ccc24649a2fb5d68907`.
 
 Geprüft: Datumssprünge, Schaltjahre und Zeitumstellungen, HA-Dienstaufrufe, Fehlerfälle, DOM-Ereignisse, Vergleich und Escaping sowie die Integrationsregistrierung einschließlich paralleler YAML-/UI-Einrichtung und des mitgelieferten Frontends. Die HA-Schnittstellen werden dabei simuliert; eine Installation in einem echten HA-System sowie eine visuelle Desktop-/Mobilprüfung stehen noch aus.
 
 ## Lizenz
 
-MIT. Die Original-Lizenz des UI Kits liegt unter `vendor/family-ui/1.16.1/LICENSE` und ist auch in der ausgelieferten Karte enthalten.
+MIT. Die Original-Lizenz des UI Kits liegt unter `vendor/family-ui/1.17.0/LICENSE` und ist auch in der ausgelieferten Karte enthalten.
