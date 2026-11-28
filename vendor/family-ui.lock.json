@@ -1,12 +1,12 @@
 {
   "name": "@v9h45n47mh-lab/ha-ui-kit",
-  "version": "1.17.0",
+  "version": "1.17.1",
   "layout": "shutter-manager-1.4.0",
   "files": {
-    "family-ui.js": "62c0550fc77518948a05962ff589142de7e497e289d1ef1678092db789711ab4",
-    "family-ui.css": "72aba498caa1762aff6da5d05977318db434f123614b6989ab0bef56415c72c3",
+    "family-ui.js": "22471aaee315880c50ce01b8e41a2e5b906ef3adccf0a1c7c75b6cfe5303fd11",
+    "family-ui.css": "ecb0e371d5d32a3227df065f53f7195df8be211585549b6c1bf4a6cba8b70c79",
     "radar-scale.json": "3aae13c6ce3647a229cc810289593eeb56efa1e7316bdb916abcbf57272e5889"
   },
-  "module": "./family-ui/1.17.0/family-ui.js",
+  "module": "./family-ui/1.17.1/family-ui.js",
   "licenseSha256": "2fc74bfaa9cc8d66c1bf838a205ddb231241847c1963f0091055e995d970b2fd"
 }

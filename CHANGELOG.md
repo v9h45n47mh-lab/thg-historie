@@ -3,7 +3,7 @@
 ## 1.3.0 – 28.11.2026
 
 - Sichtbare Beschriftung Berichtstag entfernt und Datum zwischen den Pfeilen auf gleicher Höhe ausgerichtet.
-- Gemeinsame Vergleichstabelle aus UI Kit 1.17.0: lesbare Feldnamen, ausreichende Abstände und gleich breite Alt-/Neu-Werte auf schmalen Karten.
+- Gemeinsame Vergleichstabelle aus UI Kit 1.17.1: lesbare Feldnamen, ausreichende Abstände und gleich breite Alt-/Neu-Werte auf schmalen Karten.
 - THG-Icon mit Schulbuch und Historienuhr als lokale Brand-Dateien ergänzt.
 - Karte und UI Kit bleiben vollständig in der Integration enthalten.
 

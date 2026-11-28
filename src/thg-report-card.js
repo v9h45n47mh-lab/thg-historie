@@ -162,6 +162,7 @@ class ThgReportCard extends HTMLElement {
   }
   render() {
     if (!this._config || !this._hass) return;
+    if (this.style) this.style.colorScheme = this._hass.themes?.darkMode ? 'dark' : 'light';
     const focused = this.shadowRoot.activeElement;
     const focusKey = focused?.id ? ['id',focused.id] : focused?.dataset.action ? ['action',focused.dataset.action,focused.dataset.page] : null;
     const folded = new Map([...this.shadowRoot.querySelectorAll('[data-settings]')].map(element =>
