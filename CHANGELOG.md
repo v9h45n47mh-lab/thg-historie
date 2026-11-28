@@ -1,5 +1,15 @@
 # Änderungen
 
+## 1.2.0 – 28.11.2026
+
+- Als HACS-Integration mit `custom_components/thg_historie` verpackt.
+- Karte und UI Kit werden bei der Installation vollständig mitgeliefert.
+- Automatische lokale Auslieferung und Frontend-Anmeldung; manueller Datei-Upload und Dashboard-Ressourceneintrag entfallen.
+- Einrichtung über Geräte & Dienste oder optional über `thg_historie:` in YAML.
+- Idempotente Registrierung bei paralleler YAML-/UI-Einrichtung.
+- Umstiegsanleitung zum Entfernen der bisherigen manuellen Ressourcen und JS-Dateien.
+- Bestehender Schulabruf, Berichts-YAML und gespeicherte Änderungen werden weiterverwendet.
+
 ## 1.1.0 – 28.11.2026
 
 - Tagespfeile links/rechts neben der direkten Datumsauswahl.

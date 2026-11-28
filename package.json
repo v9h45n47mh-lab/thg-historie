@@ -1,9 +1,9 @@
 {
   "name": "thg-historie",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
-  "description": "THG \u00c4nderungsbericht f\u00fcr Home Assistant",
+  "description": "THG Änderungsbericht für Home Assistant",
   "license": "MIT",
   "scripts": {
     "build": "node scripts/build.mjs",

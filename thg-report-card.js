@@ -1,4 +1,4 @@
-/* THG Änderungsbericht 1.1.0 | bundled HA UI Kit 1.16.1
+/* THG Änderungsbericht 1.2.0 | bundled HA UI Kit 1.16.1
 MIT License
 
 Copyright (c) 2026 v9h45n47mh-lab
@@ -992,7 +992,7 @@ function radarLegend(){
   return radarSvgImage(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="254"><rect width="240" height="254" fill="white"/>${entries}<text x="4" y="246" font-family="sans-serif" font-size="12" fill="#65747e">Schraffiert: keine Radardaten</text></svg>`);
 }
 
-/* THG report card 1.1.0 · locally bundled HA UI Kit. */
+/* THG report card 1.2.0 · locally bundled HA UI Kit. */
 const thgEscape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const thgFieldOrder=['Datum','Klasse','Stunde','Uhrzeit','Eintrag','Fach','Aufgabe','Fälligkeit','Lehrer','Raum','Info','Beschreibung','Quelle'];
 function thgRows(value) {
@@ -1191,7 +1191,7 @@ class ThgReportCard extends HTMLElement {
         </div>
         ${this._error ? notice(this._error,{error:true}) : ''}
         <section aria-label="${thgEscape(title)}" aria-busy="${!ready}">${content}</section>
-        ${versionInfo({frontend:'1.1.0',ui:UI_VERSION,label:'THG Bericht'})}
+        ${versionInfo({frontend:'1.2.0',ui:UI_VERSION,label:'THG Bericht'})}
       </main></ha-card>`;
     // Keep changed values identifiable within the shared comparison table.
     this.shadowRoot.querySelectorAll('[data-entry="changed"] table tbody tr').forEach(tr=>{

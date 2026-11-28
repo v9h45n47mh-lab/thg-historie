@@ -1,4 +1,4 @@
-/* THG report card 1.1.0 · locally bundled HA UI Kit. */
+/* THG report card 1.2.0 · locally bundled HA UI Kit. */
 const thgEscape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const thgFieldOrder=['Datum','Klasse','Stunde','Uhrzeit','Eintrag','Fach','Aufgabe','Fälligkeit','Lehrer','Raum','Info','Beschreibung','Quelle'];
 function thgRows(value) {
@@ -197,7 +197,7 @@ class ThgReportCard extends HTMLElement {
         </div>
         ${this._error ? notice(this._error,{error:true}) : ''}
         <section aria-label="${thgEscape(title)}" aria-busy="${!ready}">${content}</section>
-        ${versionInfo({frontend:'1.1.0',ui:UI_VERSION,label:'THG Bericht'})}
+        ${versionInfo({frontend:'1.2.0',ui:UI_VERSION,label:'THG Bericht'})}
       </main></ha-card>`;
     // Keep changed values identifiable within the shared comparison table.
     this.shadowRoot.querySelectorAll('[data-entry="changed"] table tbody tr').forEach(tr=>{
